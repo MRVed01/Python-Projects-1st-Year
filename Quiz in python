@@ -1,0 +1,33 @@
+def new_func():
+    print("Welcome to Vedang's Quiz Mania")
+
+    suggestion = input("Do you want to guess and play? ").strip().lower()
+    count = 0
+    wrong = 0
+
+    if suggestion == "yes":
+        print("Great! Let's start the quiz. You will be asked 5 questions. Try to answer them correctly.")
+
+        question1 = input("Q1: Where is Jantar Mantar located?: ").strip().lower()
+        if question1 == "delhi":
+            print("Correct....")
+            count += 1
+        else:
+            print("!! Wrong !!")
+            wrong += 1
+
+        question2 = input("Q2: Which is the largest planet in our solar system?: ").strip().lower()
+        if question2 == "jupiter":
+            print("Correct....")
+            count += 1
+        else:
+            print("!! Wrong !!")
+            wrong += 1
+
+        print(f"Quiz finished. Correct: {count}, Wrong: {wrong}")
+        if count >= 1:
+            print(f"Congrats YOU WIN !!\nYour score is: {count}")
+        else:
+            print(f"Better Luck Next Time !!\nYour score is {count}")
+
+new_func()
