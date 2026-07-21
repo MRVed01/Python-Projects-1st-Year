@@ -1,0 +1,50 @@
+import math
+import random
+import sys
+
+
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a valid integer.")
+        except (EOFError, KeyboardInterrupt):
+            print("\nInput cancelled.")
+            sys.exit(1)
+
+
+def main():
+    lower = get_int("Enter Lower Bound: ")
+    upper = get_int("Enter Upper Bound: ")
+
+    if lower >= upper:
+        print("Error: Upper bound must be greater than lower bound.")
+        return
+
+    random.seed()
+    target = random.randint(lower, upper)
+
+    range_size = upper - lower + 1
+    total_chances = math.ceil(math.log2(range_size))
+    if total_chances < 1:
+        total_chances = 1
+
+    print(f"\nYou have only {total_chances} chances to guess the number!\n")
+
+    for attempt in range(1, total_chances + 1):
+        guess = get_int("Guess a number: ")
+        if guess == target:
+            print(f"\nCongratulations! You guessed the number in {attempt} attempt(s).")
+            break
+        elif guess < target:
+            print("You guessed too low!")
+        else:
+            print("You guessed too high!")
+    else:
+        print(f"\nThe correct number was {target}.")
+        print("Better luck next time!")
+
+
+if __name__ == "__main__":
+    main()
