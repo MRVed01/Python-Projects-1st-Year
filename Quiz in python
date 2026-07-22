@@ -24,6 +24,30 @@ def new_func():
             print("!! Wrong !!")
             wrong += 1
 
+        question3 = input("Q3: What is the capital of Uttar Pradesh?: ").strip().lower()
+        if question3 == "lucknow":
+            print("Correct....")
+            count += 1
+        else:
+            print("!! Wrong !!")
+            wrong += 1
+
+        question4 = input("Q4: What is the currency of USA?: ").strip().lower()
+        if question4 == "usd" or question4 == "dollar":
+            print("Correct....")
+            count += 1
+        else:
+            print("!! Wrong !!")
+            wrong += 1
+
+        question5 = input("Q5: Who is the founder of Microsoft?: ").strip().lower()
+        if question5 == "bill gates":
+            print("Correct....")
+            count += 1
+        else:
+            print("!! Wrong !!")
+            wrong += 1    
+
         print(f"Quiz finished. Correct: {count}, Wrong: {wrong}")
         if count >= 1:
             print(f"Congrats YOU WIN !!\nYour score is: {count}")
